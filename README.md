@@ -330,6 +330,11 @@ open risk, 24% in one stock, five positions, and no new entries after a 3% day o
 No order logic and no broker: that holds for `engine/` and the agents that test ideas.
 `paper/` is the only exception.
 
+## Who made it
+
+[Okkutsuuu](https://github.com/okkutsuuu), with Claude writing code. Found a problem?
+[Open an issue](https://github.com/okkutsuuu/ont/issues).
+
 ## License
 
 [MIT](LICENSE). It covers the code. The data it downloads stays under the terms of each source.
