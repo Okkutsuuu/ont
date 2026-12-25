@@ -508,7 +508,9 @@ def update(a, ws: Workspace) -> None:
     if isinstance(folder, Path) and not (folder / ".git").exists():
         raise WorkspaceError(f"{folder}, which it was installed from, is gone. Install it again.")
     if not sys.stdin.isatty():
-        raise WorkspaceError("Type quit first, then `ont update` in the terminal.")
+        if os.environ.get("ONT_INSIDE"):
+            raise WorkspaceError("Type quit first, then `ont update` in the terminal.")
+        raise WorkspaceError("`ont update` needs a terminal window. Open one and type it there.")
     if talk.going_on(ws):
         raise WorkspaceError("Agents are at work. Update when they are done.")
     os.execvp(

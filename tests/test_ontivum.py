@@ -1016,7 +1016,10 @@ def test_updating(ws, tmp_path, capsys, monkeypatch):  # noqa: F811
     assert "is gone" in say(capsys, "update")[2]
     (tmp_path / "it" / ".git").mkdir(parents=True)
     monkeypatch.setattr(cli, "installed_from", lambda: tmp_path / "it")
+    assert "needs a terminal window" in say(capsys, "update")[2]
+    monkeypatch.setenv("ONT_INSIDE", "1")
     assert "Type quit first" in say(capsys, "update")[2]
+    monkeypatch.delenv("ONT_INSIDE")
     ran = []
     monkeypatch.setattr(sys.stdin, "isatty", lambda: True, raising=False)
     monkeypatch.setattr(os, "execvp", lambda *a: ran.append(a))

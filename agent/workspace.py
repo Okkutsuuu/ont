@@ -11,7 +11,8 @@
     <home>/blind/<exam>/      blind practice: questions with their answers, tickets, result
     <home>/tried.jsonl        every configuration tested, with its stocks
 
-<home> is $FIRM_ENGINE_HOME, or ~/.firm-engine. Every load re-checks the sha256 in the manifest.
+<home> is $FIRM_ENGINE_HOME, $ONT_HOME or ~/.firm-engine. Every load re-checks the sha256 in the
+manifest.
 """
 
 from __future__ import annotations
@@ -69,7 +70,8 @@ def check_name(name: str) -> str:
 
 class Workspace:
     def __init__(self, home: Path | str | None = None):
-        self.home = Path(home or os.environ.get("FIRM_ENGINE_HOME") or Path.home() / ".firm-engine")
+        named = os.environ.get("FIRM_ENGINE_HOME") or os.environ.get("ONT_HOME")
+        self.home = Path(home or named or Path.home() / ".firm-engine")
         if not self.home.exists():  # nobody else on this computer has to read it
             self.home.mkdir(mode=0o700, parents=True, exist_ok=True)
         for part in (

@@ -408,6 +408,12 @@ def test_words_from_an_agent_do_not_steer_the_terminal(tmp_path):
             _said(text, "title")
 
 
+def test_ont_home_names_the_data_folder(tmp_path, monkeypatch):
+    monkeypatch.delenv("FIRM_ENGINE_HOME", raising=False)
+    monkeypatch.setenv("ONT_HOME", str(tmp_path / "mine"))
+    assert Workspace().home == tmp_path / "mine"
+
+
 def test_a_new_data_folder_is_the_persons_own(tmp_path):
     old = os.umask(0)
     try:

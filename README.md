@@ -33,7 +33,7 @@ time you open it on a day, and `--auto off` stops that.
 
 To change the code yourself, clone this repo and run `sh scripts/install.sh` in it. `uv sync` and
 `uv run streamlit run dashboard/app.py` open a read-only page with your tests in the browser; start
-it with `FIRM_ENGINE_HOME=~/.ontivum` so that it finds them.
+it with `ONT_HOME=~/.ontivum` so that it finds them.
 
 ## What you can type
 
