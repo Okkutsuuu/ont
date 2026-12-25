@@ -1,0 +1,146 @@
+/* Black ground, white for what matters, grey for the rest. No bold, no glow, no shades.
+   low: fewer than 30 lines. tiny: fewer than 20. narrow: one pane instead of two. */
+
+* { background-tint: #000000 0%; scrollbar-size-vertical: 1; scrollbar-color: #2B2F3A;
+    scrollbar-background: #000000; scrollbar-color-hover: #6D7486;
+    scrollbar-background-hover: #000000; scrollbar-color-active: #6D7486;
+    scrollbar-background-active: #000000; }
+Screen { background: #000000; color: #C3C9D6; padding: 1 2; layers: base; overflow: hidden; }
+Screen.low { padding: 0 1; }
+Static, VerticalScroll, Vertical, Horizontal { background: #000000; }
+
+/* the parts of every screen */
+Head { height: 6; margin-bottom: 1; }
+.low Head { height: 3; }
+.tiny Head { height: 2; margin-bottom: 0; }
+Foot { height: 1; dock: bottom; }
+
+Box { height: auto; }
+#field { height: auto; border: round #6D7486; padding: 0 1; }
+Box:focus-within #field { border: round #9AA1B2; }
+#note { height: auto; padding: 0 2; }
+Menu { padding: 0 2; height: auto; }
+#prompt { width: 2; color: #FFFFFF; }
+.search #prompt { width: 7; color: #9AA1B2; }
+#shortcuts { height: auto; padding: 0 2; }
+#aside { width: auto; }
+.tight #aside { display: none; }
+Line, Line:focus { width: 1fr; height: 1; max-height: 6; border: none; padding: 0;
+    background: #000000; color: #FFFFFF; scrollbar-size-vertical: 0; }
+Line .text-area--placeholder { color: #9AA1B2; }
+Line .text-area--cursor { background: #FFFFFF; color: #000000; text-style: none; }
+Line .text-area--selection { background: #2B2F3A; }
+#elsewhere { height: 1; padding: 0 2; text-wrap: nowrap; text-overflow: ellipsis; }
+
+DataTable { background: #000000; color: #C3C9D6; }
+DataTable > .datatable--header { background: #000000; color: #9AA1B2; text-style: none; }
+DataTable > .datatable--cursor { background: #2B2F3A; color: #C3C9D6; text-style: none; }
+DataTable > .datatable--header-hover, DataTable > .datatable--hover {
+    background: #000000; color: #C3C9D6; text-style: none; }
+ToastRack { dock: top; align: right top; padding: 0; }
+Toast { background: #000000; border: round #6D7486; color: #C3C9D6; }
+
+/* the warning, and home */
+Horizon { height: 1fr; max-height: 17; }
+Warn.low Horizon { max-height: 5; }
+Warn.tiny Horizon { display: none; }
+#warning { height: auto; max-height: 60%; }
+Center { height: auto; background: #000000; }
+.words { width: 100%; max-width: 72; height: auto; margin-top: 1; }
+Warn Box { max-width: 76; margin-top: 1; }
+Warn.low Box { margin-top: 0; }
+#quit { height: 1; dock: bottom; }
+
+Home { align: center middle; }
+Sky { height: 1fr; max-height: 27; }
+#desk { height: auto; max-width: 82; min-height: 12; margin-bottom: 1; }
+#hints { height: auto; margin-top: 1; padding: 0 2; }
+#state { height: auto; margin-top: 1; padding: 0 2; }
+Home Foot { width: 100%; }
+Home.low #desk { min-height: 9; margin-bottom: 0; }
+Home.low #hints { margin-top: 0; }
+Home.low #state { margin-top: 0; }
+#name { display: none; padding: 0 2; }
+#name, #hints, #state { text-wrap: nowrap; text-overflow: ellipsis; }
+Home.tiny Sky { display: none; }
+Home.tiny #name { display: block; }
+Home.tiny { align: center top; }
+
+/* pages to read */
+#body { height: 1fr; }
+#text { height: auto; }
+#busy { height: 1; text-wrap: nowrap; text-overflow: ellipsis; }
+
+/* two panes */
+#panes { height: 1fr; }
+#left { width: 34; }
+#right { width: 1fr; margin-left: 2; padding-left: 2; border-left: solid #2B2F3A; }
+.narrow #left { display: none; }
+.narrow #right { margin-left: 0; padding-left: 0; border-left: none; }
+.narrow.other #left { display: block; width: 1fr; }
+.narrow.other #right { display: none; }
+
+Growth { height: 1fr; max-height: 16; margin-bottom: 1; }
+#verdict { height: auto; margin-bottom: 1; }
+.low #verdict { margin-bottom: 0; }
+.short #verdict, .short Growth { margin-bottom: 0; }
+.short Growth { height: 3fr; }
+Deck.short DataTable { height: 2fr; }
+.tiny #verdict { display: none; }
+#caption { height: 1; }
+.low Growth, .low Strip { display: none; }
+Deck DataTable { height: 1fr; }
+Trade DataTable { height: 2fr; }
+Strip { height: 1fr; margin-top: 1; min-height: 5; }
+Prices { height: 1fr; }
+#facts { height: auto; border-top: solid #2B2F3A; }
+#about { height: auto; }
+Tests Rows { height: 1fr; }
+#then { height: auto; margin-top: 1; }
+
+#people { height: 1; }
+#said { height: auto; }
+.chat #left, .chat #people { display: none; }
+.chat #right { margin-left: 0; padding-left: 0; border-left: none; }
+
+#columns { height: auto; }
+Column { width: 1fr; height: auto; margin-right: 2; }
+#agent { width: 28; }
+.slim Column { display: none; }
+.slim Column.live { display: block; width: 1fr; }
+Pick #facts { height: 1fr; margin-top: 1; padding-top: 1; }
+Pick.low #facts { margin-top: 0; padding-top: 0; }
+
+#news { height: auto; margin-bottom: 1; }
+.empty #news { height: 1fr; }
+Paper DataTable { height: 1fr; }
+Paper #facts { max-height: 10; }
+
+/* questions, tickets, and things to paste */
+Ask, Ticket { padding: 0; align: center middle; background: #000000 70%; }
+Ticket, Ask.narrow { background: #000000; }
+#ask { width: 50; max-width: 96%; height: auto; max-height: 96%; border: round #6D7486;
+    padding: 1 2; }
+#ask.roomy { width: 96; }
+.tiny #ask { padding: 0 1; }
+.tiny #answers { margin: 0; }
+#answers { height: auto; max-height: 24; margin: 1 0; }
+#rows { height: auto; }
+#ticket { width: 84; max-width: 96%; height: auto; max-height: 96%; border: round #6D7486;
+    padding: 1 2; }
+#says { height: auto; max-height: 20; margin: 1 0; }
+.low #ticket { height: 96%; padding: 0 2; }
+.low #says { height: 1fr; max-height: 100%; margin: 0; }
+#next { height: auto; }
+
+#steps { height: auto; max-height: 1fr; margin-bottom: 1; }
+.field { height: 3; border: round #6D7486; padding: 0 1; }
+.field:focus-within { border: round #9AA1B2; }
+.label { width: 12; }
+Form Input, Form Input:focus { width: 1fr; height: 1; border: none; padding: 0;
+    background: #000000; color: #FFFFFF; }
+Form Input > .input--cursor { background: #FFFFFF; color: #000000; text-style: none; }
+Form #next { margin-top: 1; padding: 0 2; }
+Form.low #steps { margin-bottom: 0; }
+Form.low .field { height: 1; border: none; padding: 0 2; }
+Form.low #next { margin-top: 0; }
